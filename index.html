@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    
+    <!-- PURE CSS AURORA BACKGROUND -->
+    <div class="css-aurora-bg"></div> 
+
+    <!-- LANDING VIEW (Home Page) -->
+    <div id="landingView" class="view-section">
+        
+        <div class="container hero">
+            <button id="themeToggleLanding" class="theme-btn theme-btn-landing">🌙 Dark Mode</button>
+            <h1>Smart Study Planner</h1>
+            <p>A simple platform to plan, track, and organize your studies efficiently.</p>
+            <a href="login.html" class="btn get-started">👉 Get Started</a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD VIEW (Merged into Home Page) -->
+    <div id="dashboardView" class="view-section" style="display: none;">
+        <nav class="navbar">
+            <h2>Smart Study Planner</h2>
+            <div class="nav-actions">
+                <button id="themeToggleDash" class="theme-btn">🌙</button>
+                <button id="logoutBtn" class="btn logout-btn">Logout</button>
+            </div>
+        </nav>
+        
+        <main class="dashboard-container">
+            <header class="dash-header">
+                <h1>Your Dashboard</h1>
+                <!-- Stats Tracking Widget -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Day Streak</span>
+                            <span class="stat-value" id="streakValue">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Time Spent</span>
+                            <span class="stat-value" id="timeSpentValue">0m</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="coursesContainer" class="courses-grid">
+                <!-- Courses will be automatically injected here by JavaScript -->
+            </section>
+        </main>
+    </div>
+    
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

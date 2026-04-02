@@ -1,0 +1,553 @@
+/* 
+   Shared Stylesheet for Smart Study Planner
+   Implements Light / Dark Mode, CSS Flexbox/Grid, and responsive design natively without frameworks.
+*/
+
+:root {
+    /* Vibrant Light Mode Variables */
+    --bg-color: #f4f7fe;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --card-bg: #ffffff;
+    --primary: #667eea; /* Vibrant indigo */
+    --primary-hover: #5a67d8;
+    --secondary: #764ba2; /* Rich purple */
+    --danger: #fc8181;
+    --danger-hover: #e53e3e;
+    --success: #48bb78;
+    --border: #e2e8f0;
+    --shadow: 0 12px 28px rgba(0,0,0,0.08); /* Smoother, deeper default shadow */
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="dark"] {
+    /* Vibrant Dark Mode Variables */
+    --bg-color: #1a202c;
+    --text-main: #f7fafc;
+    --text-muted: #a0aec0;
+    --card-bg: #2d3748;
+    --primary: #9f7aea; /* Vibrant neon purple */
+    --primary-hover: #805ad5;
+    --secondary: #ed64a6; /* Hot pink accent */
+    --danger: #fc8181;
+    --danger-hover: #f56565;
+    --success: #48bb78;
+    --border: #4a5568;
+    --shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: var(--transition);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   Utility Classes & Generic UI Elements
+========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.6rem;
+    border: none;
+    border-radius: 8px; /* Rounder modern shape */
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: var(--transition);
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); /* Vibrant gradient background */
+    background-size: 200% auto; /* For moving animation */
+    color: #ffffff;
+    text-align: center;
+}
+
+.btn:hover {
+    background-position: right center; /* Simulates movement */
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.theme-btn {
+    background: transparent;
+    border: 2px solid var(--text-main);
+    color: var(--text-main);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.theme-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+}
+
+/* Generic Layout Wrapper */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* =========================================
+   Home Page Specific Styles
+========================================= */
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; /* Fallback for browsers with no support */
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.get-started {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+}
+
+/* =========================================
+   Login Page Specific Styles
+========================================= */
+
+.center-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 440px;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.login-card h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem;
+}
+
+.error-msg {
+    color: var(--danger);
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+/* =========================================
+   Dashboard Page Specific Styles
+========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.navbar h2 {
+    font-weight: 800;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-actions .theme-btn {
+    position: static;
+}
+
+.logout-btn {
+    background-color: var(--danger);
+}
+
+.logout-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+.dashboard-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.dash-header {
+    margin-bottom: 2.5rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Course Card Details */
+.course-card {
+    background-color: var(--card-bg);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.course-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.progress-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Progress Bar Visual Element */
+.progress-bar-container {
+    height: 16px;
+    background-color: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255,255,255,0.15) 50%,
+        rgba(255,255,255,0.15) 75%,
+        transparent 75%,
+        transparent
+    ), linear-gradient(90deg, var(--primary), var(--secondary));
+    background-size: 1.2rem 1.2rem, 100% 100%;
+    border-radius: 8px;
+    animation: moveStripes 1s linear infinite;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+}
+
+@keyframes moveStripes {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 1.2rem 0, 0 0; }
+}
+
+/* Add Topic Form within Course Card */
+.add-topic-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.add-topic-container input {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+.add-btn {
+    padding: 0.6rem 1rem;
+}
+
+/* Specific Topics List Configuration */
+.topics-list {
+    list-style: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    background-color: var(--bg-color);
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.topic-item:hover {
+    background-color: var(--border);
+}
+
+.topic-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.topic-left input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--success); /* Modern native colored checkbox */
+}
+
+.topic-text {
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+/* Strikethrough effect when completed */
+.topic-text.completed {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.delete-btn {
+    background: transparent;
+    color: var(--danger);
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    color: var(--danger-hover);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   Dashboard Widgets & Page Logic
+========================================= */
+
+.view-section {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.css-aurora-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10;
+    overflow: hidden;
+    background: var(--bg-color); 
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
+.css-aurora-bg::before,
+.css-aurora-bg::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: 
+        radial-gradient(ellipse at center, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(118, 75, 162, 0.3) 0%, transparent 40%),
+        radial-gradient(ellipse at 20% 80%, rgba(46, 213, 115, 0.2) 0%, transparent 50%);
+    animation: auroraSpin 30s linear infinite alternate;
+    mix-blend-mode: multiply;
+    filter: blur(80px);
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .css-aurora-bg::before,
+[data-theme="dark"] .css-aurora-bg::after {
+    mix-blend-mode: screen;
+    opacity: 0.5;
+}
+
+.css-aurora-bg::after {
+    background: 
+        radial-gradient(ellipse at 30% 70%, rgba(237, 100, 166, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 30%, rgba(74, 144, 226, 0.4) 0%, transparent 50%);
+    animation: auroraSpin 40s reverse infinite alternate;
+}
+
+@keyframes auroraSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.3); }
+}
+
+.stats-grid {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    flex: 1;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+/* =========================================
+   Responsive Design Rules
+========================================= */
+
+@media (max-width: 768px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
